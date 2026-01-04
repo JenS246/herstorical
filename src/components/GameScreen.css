@@ -1,0 +1,235 @@
+/* Game Screen */
+.game-screen {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* Game Header */
+.game-header {
+  text-align: center;
+  margin-bottom: var(--space-lg);
+  padding-bottom: var(--space-md);
+  border-bottom: var(--border-double);
+}
+
+.round-indicator {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: var(--space-sm);
+}
+
+.round-label {
+  font-size: 0.7rem;
+  letter-spacing: 0.3em;
+  color: var(--newsprint-gray);
+}
+
+.round-number {
+  font-family: var(--font-subhead);
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.game-prompt {
+  font-family: var(--font-subhead);
+  font-size: clamp(1rem, 2.5vw, 1.5rem);
+  letter-spacing: 0.1em;
+  font-weight: 700;
+}
+
+/* Game Layout */
+.game-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-lg);
+}
+
+/* Image Section */
+.image-section {
+  position: sticky;
+  top: 180px;
+  align-self: start;
+}
+
+.image-frame {
+  background: var(--paper-white);
+  border: var(--border-thick);
+  padding: var(--space-sm);
+  position: relative;
+}
+
+.image-container {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background: var(--newsprint-dark);
+}
+
+.game-image {
+  width: 100%;
+  height: auto;
+  max-height: 70vh;
+  object-fit: contain;
+  display: block;
+  filter: sepia(10%) contrast(105%);
+}
+
+/* Image Placeholder */
+.image-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: var(--newsprint-dark);
+  min-height: 300px;
+  padding: var(--space-lg);
+}
+
+.image-placeholder svg {
+  width: 100%;
+  max-width: 300px;
+  height: auto;
+}
+
+.placeholder-text {
+  color: var(--newsprint-light);
+  font-style: italic;
+  margin-top: var(--space-md);
+  font-size: 0.9rem;
+}
+
+.image-category {
+  position: absolute;
+  top: calc(var(--space-sm) + 10px);
+  right: calc(var(--space-sm) + 10px);
+}
+
+.category-tag {
+  background: var(--ink-black);
+  color: var(--paper-white);
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  padding: var(--space-xs) var(--space-sm);
+  text-transform: uppercase;
+}
+
+/* Input Section */
+.input-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.input-card {
+  background: var(--paper-white);
+  border: var(--border-thin);
+  padding: var(--space-md);
+}
+
+.input-title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: var(--space-md);
+  padding-bottom: var(--space-sm);
+  border-bottom: 1px dashed var(--newsprint-light);
+}
+
+.input-number {
+  background: var(--ink-black);
+  color: var(--paper-white);
+  width: 24px;
+  height: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  flex-shrink: 0;
+}
+
+.input-hint {
+  font-size: 0.8rem;
+  color: var(--newsprint-gray);
+  margin-bottom: var(--space-sm);
+  font-style: italic;
+}
+
+/* Year Card */
+.year-card {
+  /* Year slider styling handled by component */
+}
+
+/* Map Card */
+.map-card {
+  min-height: 400px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Submit Section */
+.submit-section {
+  text-align: center;
+  padding: var(--space-md);
+  background: var(--paper-white);
+  border: var(--border-thin);
+}
+
+.submit-btn {
+  min-width: 250px;
+}
+
+.submit-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.submit-hint {
+  font-size: 0.8rem;
+  color: var(--newsprint-gray);
+  margin-top: var(--space-sm);
+  font-style: italic;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .game-layout {
+    grid-template-columns: 1fr;
+  }
+  
+  .image-section {
+    position: relative;
+    top: 0;
+  }
+  
+  .game-image {
+    max-height: 50vh;
+  }
+}
+
+@media (max-width: 768px) {
+  .game-header {
+    margin-bottom: var(--space-md);
+    padding-bottom: var(--space-sm);
+  }
+  
+  .game-layout {
+    gap: var(--space-md);
+  }
+  
+  .image-frame {
+    padding: var(--space-xs);
+  }
+  
+  .input-card {
+    padding: var(--space-sm);
+  }
+  
+  .map-card {
+    min-height: 300px;
+  }
+}
+

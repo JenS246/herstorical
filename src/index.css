@@ -1,0 +1,288 @@
+/* HERSTORICAL — Global Styles */
+/* Newspaper/Activist Aesthetic with Black & White Theme */
+
+:root {
+  /* Monochrome Palette */
+  --ink-black: #0a0a0a;
+  --newsprint-dark: #1a1a1a;
+  --newsprint-mid: #2d2d2d;
+  --newsprint-gray: #4a4a4a;
+  --newsprint-light: #8a8a8a;
+  --paper-aged: #f5f0e8;
+  --paper-white: #faf9f6;
+  --paper-cream: #f0ebe0;
+  
+  /* Accent - Revolutionary Red (used sparingly) */
+  --accent-red: #c41e3a;
+  --accent-red-dark: #8b1426;
+  
+  /* Typography Scale */
+  --font-headline: 'Playfair Display SC', 'Playfair Display', Georgia, serif;
+  --font-subhead: 'Playfair Display', Georgia, serif;
+  --font-body: 'Special Elite', 'Courier New', monospace;
+  --font-ui: 'Playfair Display', Georgia, serif;
+  
+  /* Spacing */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 2rem;
+  --space-xl: 3rem;
+  
+  /* Borders */
+  --border-thin: 1px solid var(--ink-black);
+  --border-thick: 3px solid var(--ink-black);
+  --border-double: 4px double var(--ink-black);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--paper-aged);
+  color: var(--ink-black);
+  line-height: 1.6;
+  min-height: 100vh;
+  /* Subtle paper texture effect */
+  background-image: 
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0,0,0,0.01) 2px,
+      rgba(0,0,0,0.01) 4px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 2px,
+      rgba(0,0,0,0.01) 2px,
+      rgba(0,0,0,0.01) 4px
+    );
+}
+
+#root {
+  min-height: 100vh;
+}
+
+/* Typography */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-subhead);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.headline-gothic {
+  font-family: var(--font-headline);
+  font-weight: 400;
+  letter-spacing: 0.05em;
+}
+
+/* Newspaper Column Lines */
+.column-rule {
+  border-left: var(--border-thin);
+  padding-left: var(--space-md);
+}
+
+/* Decorative Elements */
+.ornament {
+  text-align: center;
+  font-size: 1.5rem;
+  letter-spacing: 0.5em;
+  margin: var(--space-md) 0;
+}
+
+.ornament::before {
+  content: "✦ ✦ ✦";
+}
+
+.rule-thick {
+  border: none;
+  border-top: var(--border-thick);
+  margin: var(--space-md) 0;
+}
+
+.rule-double {
+  border: none;
+  border-top: var(--border-double);
+  margin: var(--space-md) 0;
+}
+
+/* Buttons */
+button {
+  font-family: var(--font-ui);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-primary {
+  background: var(--ink-black);
+  color: var(--paper-white);
+  border: var(--border-thick);
+  padding: var(--space-sm) var(--space-lg);
+  font-size: 1.1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.btn-primary:hover {
+  background: var(--paper-white);
+  color: var(--ink-black);
+}
+
+.btn-primary:active {
+  transform: translateY(2px);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--ink-black);
+  border: var(--border-thin);
+  padding: var(--space-xs) var(--space-md);
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.btn-secondary:hover {
+  background: var(--ink-black);
+  color: var(--paper-white);
+}
+
+/* Cards */
+.card {
+  background: var(--paper-white);
+  border: var(--border-thin);
+  padding: var(--space-md);
+}
+
+.card-elevated {
+  box-shadow: 4px 4px 0 var(--ink-black);
+}
+
+/* Form Elements */
+input, select {
+  font-family: var(--font-body);
+  background: var(--paper-white);
+  border: var(--border-thin);
+  padding: var(--space-sm);
+  font-size: 1rem;
+}
+
+input:focus, select:focus {
+  outline: 2px solid var(--ink-black);
+  outline-offset: 2px;
+}
+
+/* Leaflet Map Overrides */
+.leaflet-container {
+  background: var(--paper-cream);
+  font-family: var(--font-body);
+}
+
+.leaflet-tile {
+  filter: grayscale(100%) contrast(110%);
+}
+
+.leaflet-control-zoom a {
+  background: var(--paper-white) !important;
+  color: var(--ink-black) !important;
+  border: var(--border-thin) !important;
+}
+
+.leaflet-control-zoom a:hover {
+  background: var(--ink-black) !important;
+  color: var(--paper-white) !important;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--paper-cream);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--newsprint-gray);
+  border: 1px solid var(--paper-cream);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--ink-black);
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { 
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to { 
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes typewriter {
+  from { width: 0; }
+  to { width: 100%; }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.5s ease-out;
+}
+
+.animate-slide-up {
+  animation: slideUp 0.6s ease-out;
+}
+
+/* Utility Classes */
+.text-center { text-align: center; }
+.text-right { text-align: right; }
+.text-uppercase { text-transform: uppercase; }
+.text-small { font-size: 0.875rem; }
+.text-large { font-size: 1.25rem; }
+
+.mt-sm { margin-top: var(--space-sm); }
+.mt-md { margin-top: var(--space-md); }
+.mt-lg { margin-top: var(--space-lg); }
+.mb-sm { margin-bottom: var(--space-sm); }
+.mb-md { margin-bottom: var(--space-md); }
+.mb-lg { margin-bottom: var(--space-lg); }
+
+.flex { display: flex; }
+.flex-center { 
+  display: flex; 
+  align-items: center; 
+  justify-content: center; 
+}
+.flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.flex-column {
+  display: flex;
+  flex-direction: column;
+}
+.gap-sm { gap: var(--space-sm); }
+.gap-md { gap: var(--space-md); }
+.gap-lg { gap: var(--space-lg); }
+

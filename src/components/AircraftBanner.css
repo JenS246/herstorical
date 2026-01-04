@@ -1,0 +1,269 @@
+/* Floating Banner - Old-time newspaper announcement */
+
+.aircraft-banner {
+  position: fixed;
+  z-index: 1; /* Behind main content, over background */
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  top: var(--altitude, 15vh);
+}
+
+/* Left to right flight */
+.aircraft-banner.left-to-right {
+  animation: bannerFlyLeftToRight var(--duration, 16s) linear forwards;
+  flex-direction: row;
+}
+
+/* Right to left flight */
+.aircraft-banner.right-to-left {
+  animation: bannerFlyRightToLeft var(--duration, 16s) linear forwards;
+  flex-direction: row-reverse;
+}
+
+.aircraft-banner.right-to-left .trailing-banner {
+  transform: scaleX(-1);
+}
+
+.aircraft-banner.right-to-left .banner-text {
+  transform: scaleX(-1);
+}
+
+/* Flight animations with gentle wave */
+@keyframes bannerFlyLeftToRight {
+  0% {
+    left: -200px;
+    top: var(--altitude, 15vh);
+    opacity: 0;
+  }
+  3% {
+    opacity: 0.7;
+  }
+  15% {
+    top: calc(var(--altitude, 15vh) - 2vh);
+  }
+  30% {
+    top: calc(var(--altitude, 15vh) + 2vh);
+  }
+  45% {
+    top: calc(var(--altitude, 15vh) - 1.5vh);
+  }
+  60% {
+    top: calc(var(--altitude, 15vh) + 1.5vh);
+  }
+  75% {
+    top: calc(var(--altitude, 15vh) - 1vh);
+  }
+  90% {
+    top: calc(var(--altitude, 15vh) + 1vh);
+  }
+  97% {
+    opacity: 0.7;
+  }
+  100% {
+    left: 100vw;
+    top: var(--altitude, 15vh);
+    opacity: 0;
+  }
+}
+
+@keyframes bannerFlyRightToLeft {
+  0% {
+    right: -200px;
+    top: var(--altitude, 15vh);
+    opacity: 0;
+  }
+  3% {
+    opacity: 0.7;
+  }
+  15% {
+    top: calc(var(--altitude, 15vh) + 2vh);
+  }
+  30% {
+    top: calc(var(--altitude, 15vh) - 2vh);
+  }
+  45% {
+    top: calc(var(--altitude, 15vh) + 1.5vh);
+  }
+  60% {
+    top: calc(var(--altitude, 15vh) - 1.5vh);
+  }
+  75% {
+    top: calc(var(--altitude, 15vh) + 1vh);
+  }
+  90% {
+    top: calc(var(--altitude, 15vh) - 1vh);
+  }
+  97% {
+    opacity: 0.7;
+  }
+  100% {
+    right: 100vw;
+    top: var(--altitude, 15vh);
+    opacity: 0;
+  }
+}
+
+/* Trailing banner */
+.trailing-banner {
+  flex-shrink: 0;
+}
+
+.banner-wave {
+  background: linear-gradient(
+    180deg, 
+    #f8edd5 0%, 
+    #f0e0c0 25%,
+    #e8d4a8 50%, 
+    #f0deb8 75%,
+    #f5e8c8 100%
+  );
+  border: none;
+  border-radius: 2px 8px 8px 2px;
+  padding: 4px 12px 4px 8px;
+  box-shadow: 
+    1px 2px 4px rgba(0, 0, 0, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.05);
+  animation: bannerFlutter 0.35s ease-in-out infinite;
+  position: relative;
+  clip-path: polygon(
+    0% 15%, 2% 0%, 98% 5%, 100% 20%,
+    100% 80%, 98% 95%, 2% 100%, 0% 85%
+  );
+}
+
+.banner-wave::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0px,
+    transparent 8px,
+    rgba(0,0,0,0.02) 8px,
+    rgba(0,0,0,0.02) 9px
+  );
+  pointer-events: none;
+}
+
+/* Wavy tail end */
+.aircraft-banner.left-to-right .banner-wave::after {
+  content: '';
+  position: absolute;
+  right: -10px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 12px;
+  height: 100%;
+  background: linear-gradient(180deg, #f0e0c0 0%, #e8d4a8 50%, #f0deb8 100%);
+  clip-path: polygon(
+    0% 0%, 
+    60% 10%, 
+    100% 30%,
+    80% 50%,
+    100% 70%,
+    60% 90%,
+    0% 100%
+  );
+  animation: tailWave 0.3s ease-in-out infinite;
+}
+
+.aircraft-banner.right-to-left .banner-wave::after {
+  content: '';
+  position: absolute;
+  left: -10px;
+  right: auto;
+  top: 50%;
+  transform: translateY(-50%) scaleX(-1);
+  width: 12px;
+  height: 100%;
+  background: linear-gradient(180deg, #f0e0c0 0%, #e8d4a8 50%, #f0deb8 100%);
+  clip-path: polygon(
+    0% 0%, 
+    60% 10%, 
+    100% 30%,
+    80% 50%,
+    100% 70%,
+    60% 90%,
+    0% 100%
+  );
+  animation: tailWave 0.3s ease-in-out infinite;
+}
+
+@keyframes tailWave {
+  0%, 100% {
+    clip-path: polygon(
+      0% 0%, 
+      60% 10%, 
+      100% 30%,
+      80% 50%,
+      100% 70%,
+      60% 90%,
+      0% 100%
+    );
+  }
+  50% {
+    clip-path: polygon(
+      0% 0%, 
+      70% 15%, 
+      90% 35%,
+      100% 50%,
+      90% 65%,
+      70% 85%,
+      0% 100%
+    );
+  }
+}
+
+@keyframes bannerFlutter {
+  0%, 100% {
+    transform: skewX(0deg) translateY(0) scaleY(1);
+    clip-path: polygon(
+      0% 15%, 2% 0%, 98% 5%, 100% 20%,
+      100% 80%, 98% 95%, 2% 100%, 0% 85%
+    );
+  }
+  33% {
+    transform: skewX(-2deg) translateY(-1px) scaleY(0.97);
+    clip-path: polygon(
+      0% 10%, 3% 2%, 97% 0%, 100% 15%,
+      100% 85%, 97% 98%, 3% 100%, 0% 90%
+    );
+  }
+  66% {
+    transform: skewX(2deg) translateY(1px) scaleY(1.02);
+    clip-path: polygon(
+      0% 18%, 1% 3%, 99% 8%, 100% 22%,
+      100% 78%, 99% 92%, 1% 97%, 0% 82%
+    );
+  }
+}
+
+.banner-text {
+  font-family: var(--font-subhead, 'Georgia', serif);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: #4a3a2a;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.4);
+  white-space: nowrap;
+  display: block;
+}
+
+/* Reduce motion for accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .aircraft-banner {
+    display: none;
+  }
+}
+
+/* Hide on very small screens */
+@media (max-width: 600px) {
+  .aircraft-banner {
+    display: none;
+  }
+}

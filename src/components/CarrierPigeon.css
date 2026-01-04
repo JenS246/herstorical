@@ -1,0 +1,163 @@
+/* Carrier Pigeon - Flying across the screen */
+
+.carrier-pigeon {
+  position: fixed;
+  z-index: 1; /* Behind main content, over background */
+  pointer-events: none;
+  width: 36px;
+  height: 24px;
+  opacity: 0.75;
+}
+
+/* Left to right flight */
+.carrier-pigeon.left-to-right {
+  animation: flyLeftToRight var(--duration, 15s) linear forwards;
+}
+
+.carrier-pigeon.left-to-right .pigeon-svg {
+  transform: scaleX(1);
+}
+
+/* Right to left flight */
+.carrier-pigeon.right-to-left {
+  animation: flyRightToLeft var(--duration, 15s) linear forwards;
+}
+
+.carrier-pigeon.right-to-left .pigeon-svg {
+  transform: scaleX(-1);
+}
+
+/* Flight paths - smooth wave-like motion across entire screen */
+@keyframes flyLeftToRight {
+  0% {
+    left: -50px;
+    top: var(--start-y, 30vh);
+    opacity: 0;
+  }
+  2% {
+    opacity: 1;
+  }
+  /* Transition to mid-y-1 */
+  25% {
+    left: 22vw;
+    top: var(--mid-y-1, 40vh);
+  }
+  /* Transition to mid-y-2 */
+  50% {
+    left: 48vw;
+    top: var(--mid-y-2, 50vh);
+  }
+  /* Transition toward end */
+  75% {
+    left: 72vw;
+    top: calc((var(--mid-y-2, 50vh) + var(--end-y, 30vh)) / 2);
+  }
+  98% {
+    opacity: 1;
+  }
+  100% {
+    left: calc(100vw + 50px);
+    top: var(--end-y, 30vh);
+    opacity: 0;
+  }
+}
+
+@keyframes flyRightToLeft {
+  0% {
+    right: -50px;
+    top: var(--start-y, 30vh);
+    opacity: 0;
+  }
+  2% {
+    opacity: 1;
+  }
+  /* Transition to mid-y-1 */
+  25% {
+    right: 22vw;
+    top: var(--mid-y-1, 40vh);
+  }
+  /* Transition to mid-y-2 */
+  50% {
+    right: 48vw;
+    top: var(--mid-y-2, 50vh);
+  }
+  /* Transition toward end */
+  75% {
+    right: 72vw;
+    top: calc((var(--mid-y-2, 50vh) + var(--end-y, 30vh)) / 2);
+  }
+  98% {
+    opacity: 1;
+  }
+  100% {
+    right: calc(100vw + 50px);
+    top: var(--end-y, 30vh);
+    opacity: 0;
+  }
+}
+
+/* Pigeon body with gentle bobbing */
+.pigeon-body {
+  animation: pigeonBob 0.5s ease-in-out infinite;
+}
+
+@keyframes pigeonBob {
+  0%, 100% {
+    transform: translateY(0) rotate(-1deg);
+  }
+  50% {
+    transform: translateY(-2px) rotate(1deg);
+  }
+}
+
+/* Pigeon SVG */
+.pigeon-svg {
+  width: 36px;
+  height: 24px;
+  filter: drop-shadow(1px 2px 2px rgba(0, 0, 0, 0.2));
+}
+
+/* Wing flapping animation */
+.wing {
+  transform-origin: 28px 28px;
+  animation: flapWing 0.15s ease-in-out infinite;
+}
+
+@keyframes flapWing {
+  0%, 100% {
+    transform: rotate(0deg) scaleY(1);
+  }
+  50% {
+    transform: rotate(-25deg) scaleY(0.8);
+  }
+}
+
+/* Scroll gentle sway */
+.scroll {
+  transform-origin: 62px 24px;
+  animation: scrollSway 0.8s ease-in-out infinite;
+}
+
+@keyframes scrollSway {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(3deg);
+  }
+}
+
+/* Reduce motion for accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .carrier-pigeon {
+    display: none;
+  }
+}
+
+/* Hide on very small screens */
+@media (max-width: 480px) {
+  .carrier-pigeon {
+    display: none;
+  }
+}
+

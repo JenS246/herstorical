@@ -1,0 +1,150 @@
+/* Header Component */
+.header {
+  background: var(--paper-aged);
+  padding: var(--space-sm) var(--space-lg);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.header-content {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.header-left,
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  min-width: 150px;
+}
+
+.header-right {
+  justify-content: flex-end;
+}
+
+.header-center {
+  flex: 1;
+  cursor: pointer;
+}
+
+/* Masthead */
+.masthead {
+  text-align: center;
+}
+
+.masthead-date {
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  letter-spacing: 0.3em;
+  color: var(--newsprint-gray);
+  margin-bottom: var(--space-xs);
+}
+
+.masthead-title {
+  font-size: clamp(14rem, 40vw, 24rem);
+  line-height: 1;
+  margin: 0;
+  letter-spacing: 0.08em;
+  color: var(--ink-black);
+  text-shadow: 4px 4px 0 rgba(0,0,0,0.1);
+}
+
+.masthead-subtitle {
+  font-family: var(--font-body);
+  font-size: 0.65rem;
+  letter-spacing: 0.25em;
+  color: var(--newsprint-gray);
+  margin-top: var(--space-xs);
+}
+
+/* Buttons */
+.home-btn,
+.leaderboard-btn {
+  background: none;
+  border: var(--border-thin);
+  width: 40px;
+  height: 40px;
+  font-size: 1.3rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.home-btn:hover,
+.leaderboard-btn:hover {
+  background: var(--ink-black);
+  color: var(--paper-white);
+}
+
+/* Score Display */
+.score-display {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  border: var(--border-thin);
+  padding: var(--space-xs) var(--space-sm);
+  background: var(--paper-white);
+}
+
+.score-label {
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  color: var(--newsprint-gray);
+}
+
+.score-value {
+  font-family: var(--font-subhead);
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* Rules */
+.header-rule {
+  height: 3px;
+  background: var(--ink-black);
+  margin-top: var(--space-sm);
+}
+
+.header-rule-thin {
+  height: 1px;
+  background: var(--ink-black);
+  margin-top: 3px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .header {
+    padding: var(--space-xs) var(--space-sm);
+  }
+  
+  .header-left,
+  .header-right {
+    min-width: auto;
+  }
+  
+  .masthead-date,
+  .masthead-subtitle {
+    display: none;
+  }
+  
+  .masthead-title {
+    font-size: 10rem;
+  }
+  
+  .score-display {
+    padding: 2px var(--space-xs);
+  }
+  
+  .score-value {
+    font-size: 1rem;
+  }
+}
+
