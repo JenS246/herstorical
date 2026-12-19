@@ -1,0 +1,10 @@
+{
+  "title": "HERSTORICAL: Women Who Made History",
+  "description": "A geography and history guessing game that centers women's work and voices throughout history. Built with React + Vite.",
+  "tags": [
+    "history"
+  ],
+  "source": "https://github.com/JenS246/herstorical (GitHub Pages: https://jens246.github.io/herstorical/)",
+  "build": "npm ci && npm run build",
+  "public": "dist"
+}
